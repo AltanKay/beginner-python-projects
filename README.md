@@ -96,3 +96,19 @@ highest_avg değeri -1'den silinir ve yerine ilk öğrencinin ortalaması (75) y
 Sonraki öğrenciler geldikçe, sadece 75'ten daha büyük ortalamalar bu değeri günceller.
 
 Kısacası, -1 sadece "henüz kimseyle karşılaştırma yapılmadı, o yüzden geçici olarak en küçük ihtimali veriyorum" demek için kullanılan güvenli bir başlangıç numarasıdır!
+
+**--PROJE 6--**
+
+final projesi! 
+Proje 6: Mini Kütüphane Yönetim Sistemi (Mini Library Management System) ile şimdiye kadar öğrendiğimiz sözlükleri (dictionary), kümeleri (set), döngüleri ve koşul yapılarını gerçek bir uygulama mantığıyla (menü sistemi) birleştiriyoruz.
+
+Bu Kodda Hangi Yeni Özellikleri Öğrendik ?
+while True Döngüsü: Kullanıcı "Çıkış" (5) seçeneğini seçene kadar programın kapanmamasını ve sürekli menüyü göstermesini sağlar.
+
+break Komutu: Döngüyü aniden sonlandırmak (programdan çıkmak) için kullanılır.
+
+set Metotları (.add() ve .discard()): Ödünç alınan kitapları bir küme içerisinde takip etmek ve iade edildiğinde güvenle listeden çıkarmak için kullanıldı.
+
+title() Fonksiyonu: Ekrana yazdırırken kitap isimlerinin baş harflerini büyük yapmak için kullanışlı bir string metodudur.
+
+Bu projeyle birlikte Python'daki temel veri yapılarını (listeler, sözlükler, kümeler), döngüleri, koşulları ve fonksiyonel kod yazımını harika bir şekilde pratik etmiş olduK.
