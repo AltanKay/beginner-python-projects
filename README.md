@@ -1,5 +1,6 @@
 
-PROJE 2
+**PROJE 2**
+
 Bu Kodda Neler Öğrendik?
 input(): Kullanıcıdan klavye yoluyla veri alır.
 
@@ -10,7 +11,8 @@ if / else: Belirli şartlara göre kodun farklı yollardan gitmesini sağlar.
 F-string (f"..."): Metinlerin içine değişkenleri süslü parantez {} içinde kolayca yerleştirmemizi sağlar.
 
 
-PROJE 3
+**PROJE 3**
+
 Bu Kodda Hangi Yeni Özellikleri Öğrendik?
 replace("eski", "yeni"): Metin içerisindeki belirli karakterleri değiştirmek veya kaldırmak için kullanılır (boşlukları silmek için işimize yaradı).
 
@@ -37,7 +39,7 @@ Python'daki set (küme) veri tipi, içinde asla aynı elemandan birden fazla bul
 
 Eğer cümlede "elma" kelimesi 3 kez geçiyorsa, set yapısı otomatik olarak bu tekrarları siler ve geriye sadece bir tane "elma" bırakır.
 
-PROJE 4:
+**PROJE 4:**
 
 Bu Kodda Hangi Yeni Özellikleri Öğrendik?
 
@@ -54,7 +56,8 @@ Boş bir listeye (basket = []) yeni ürünler eklemek için kullanılır.
 Liste içindeki kelimeleri aralarına virgül ve boşluk ekleyerek düz bir yazı haline getirir.
 
 
-PROJE 5
+**PROJE 5**
+
 Bu Kodda Hangi Yeni Özellikleri Öğrendik?
 
 İç İçe Döngüler (Nested Loops): 
@@ -69,7 +72,7 @@ Ondalıklı sayıların virgülden sonra sadece 2 basamağını göstermek için
 .items(): 
 Bir sözlüğün içindeki tüm anahtar (key) ve değer (value) çiftlerini aynı anda döngüde kullanmamızı sağlar.
 
-highest_avg = -1 ifadesi, 
+**highest_avg = -1 ifadesi,**
 döngü içinde en yüksek ortalamayı bulabilmek için bir başlangıç referans noktası (eşik değer) belirlemek amacıyla kullanılır.
 
 Bunun mantığını şu şekilde adım adım açıklayabiliriz:
