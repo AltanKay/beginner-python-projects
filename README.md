@@ -36,3 +36,19 @@ set(...) (Küme Yapısı):
 Python'daki set (küme) veri tipi, içinde asla aynı elemandan birden fazla bulundurmaz.
 
 Eğer cümlede "elma" kelimesi 3 kez geçiyorsa, set yapısı otomatik olarak bu tekrarları siler ve geriye sadece bir tane "elma" bırakır.
+
+PROJE 4:
+
+Bu Kodda Hangi Yeni Özellikleri Öğrendik?
+
+Dictionary ({key: value}): 
+Anahtar ve değer çiftleriyle veri saklar. Örneğin "apple" anahtarı ürün adı, 3 değeri ise fiyatıdır.
+
+in Operatörü: 
+Bir kelimenin sözlüğün içinde olup olmadığını hızlıca kontrol etmemizi sağlar (item in products).
+
+.append(): 
+Boş bir listeye (basket = []) yeni ürünler eklemek için kullanılır.
+
+', '.join(basket): 
+Liste içindeki kelimeleri aralarına virgül ve boşluk ekleyerek düz bir yazı haline getirir.
