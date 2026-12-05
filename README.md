@@ -19,3 +19,20 @@ split(): Cümleyi boşluklardan keserek kelimeleri bir liste (list) haline getir
 set(): Tekrar eden kelimeleri teke düşürerek sadece eşsiz (benzersiz) kelimelerin kalmasını sağlar.
 
 max(words, key=len): Listedeki kelimeler arasında len (uzunluk) ölçütüne göre en büyük olanı (en uzun kelimeyi) bulur.
+
+Parça Parça İnceleme:
+for w in words (Döngü):
+
+words listesinin içindeki kelimeleri sırasıyla teker teker alır ve geçici olarak w değişkenine atar.
+
+w.lower() (Küçük Harfe Çevirme):
+
+Kelimenin içindeki tüm harfleri küçük harfe dönüştürür.
+
+Neden önemli? Eğer cümlede hem "Python" hem de "python" geçiyorsa, bilgisayar bunları normalde farklı kelimeler olarak algılar. .lower() kullanarak "Python" ve "python" kelimelerini tamamen aynı hale getirip birleştirmesini sağlarız.
+
+set(...) (Küme Yapısı):
+
+Python'daki set (küme) veri tipi, içinde asla aynı elemandan birden fazla bulundurmaz.
+
+Eğer cümlede "elma" kelimesi 3 kez geçiyorsa, set yapısı otomatik olarak bu tekrarları siler ve geriye sadece bir tane "elma" bırakır.
