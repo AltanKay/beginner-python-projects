@@ -22,13 +22,13 @@ print("Last movie:", movies[-1])
 # 5. Film sayısını yazdır (len() fonksiyonu ile)
 print("Number of movies:", len(movies))
 
-Kodun Kısa Özeti:
-input(): Kullanıcıdan klavye üzerinden veri alır.
+# Kodun Kısa Özeti:
+# input(): Kullanıcıdan klavye üzerinden veri alır.
 
-append(): Listeye yeni bir eleman ekler.
+# append(): Listeye yeni bir eleman ekler.
 
-movies[0]: Listenin ilk elemanına (0. index) ulaşır.
+# movies[0]: Listenin ilk elemanına (0. index) ulaşır.
 
-movies[-1]: Listenin son elemanına kolayca ulaşmanızı sağlar.
+# movies[-1]: Listenin son elemanına kolayca ulaşmanızı sağlar.
 
-len(movies): Listenin içindeki toplam eleman sayısını verir.
+# len(movies): Listenin içindeki toplam eleman sayısını verir.
