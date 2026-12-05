@@ -52,3 +52,44 @@ Boş bir listeye (basket = []) yeni ürünler eklemek için kullanılır.
 
 ', '.join(basket): 
 Liste içindeki kelimeleri aralarına virgül ve boşluk ekleyerek düz bir yazı haline getirir.
+
+
+PROJE 5
+Bu Kodda Hangi Yeni Özellikleri Öğrendik?
+
+İç İçe Döngüler (Nested Loops): 
+Hem öğrenci sayısını dönmek için dışarıda, hem de her öğrencinin 3 notunu tek tek sormak için içeride bir for döngüsü kullandık.
+
+sum() ve len(): 
+sum(grades) listedeki tüm notları toplar, len(grades) ise not sayısına bölererek kusursuz bir ortalama (average) elde etmemizi sağlar.
+
+{average:.2f}: 
+Ondalıklı sayıların virgülden sonra sadece 2 basamağını göstermek için biçimlendirme (formatting) yaptık (Örn: 76.6666 yerine 76.67).
+
+.items(): 
+Bir sözlüğün içindeki tüm anahtar (key) ve değer (value) çiftlerini aynı anda döngüde kullanmamızı sağlar.
+
+highest_avg = -1 ifadesi, 
+döngü içinde en yüksek ortalamayı bulabilmek için bir başlangıç referans noktası (eşik değer) belirlemek amacıyla kullanılır.
+
+Bunun mantığını şu şekilde adım adım açıklayabiliriz:
+
+Karşılaştırma Yapabilmek İçin Bir "İlk Değer" Gerekir:
+Kodun devamındaki if average > highest_avg: satırında, her öğrencinin ortalamasını daha önce bulunan en yüksek ortalamayla karşılaştırıyoruz. Bu karşılaştırmayı ilk öğrenci için de yapabilmemiz, hafızada başlangıçta karşılaştıracak bir sayı olması gerekir.
+
+Neden 0 Değil de -1?
+Öğrenci notları ve dolayısıyla ortalamalar en kötü ihtimalle 0 olur (0'ın altında bir not ortalaması olamaz).
+
+Eğer başlangıç değerini 0 yapsaydık ve ilk öğrencinin ortalaması 0 olsaydı, 0 > 0 koşulu yanlış (False) döneceği için ilk öğrenciyi "en yüksek" olarak kaydetmeyebilirdi.
+
+-1 sayısı, olabilecek en düşük olası ortalamadan bile küçüktür. Bu sayede ilk hesaplanan ortalama kaç olursa olsun (örneğin 40, 50 veya 80), -1'den büyük olacaktır.
+
+Döngü Nasıl Çalışır?
+
+Döngü ilk öğrenciye geldiğinde (diyelim ki ortalaması 75), 75 > -1 şartı doğru (True) olur.
+
+highest_avg değeri -1'den silinir ve yerine ilk öğrencinin ortalaması (75) yazılır.
+
+Sonraki öğrenciler geldikçe, sadece 75'ten daha büyük ortalamalar bu değeri günceller.
+
+Kısacası, -1 sadece "henüz kimseyle karşılaştırma yapılmadı, o yüzden geçici olarak en küçük ihtimali veriyorum" demek için kullanılan güvenli bir başlangıç numarasıdır!
