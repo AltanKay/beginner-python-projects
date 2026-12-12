@@ -164,81 +164,8 @@ Downtown Cinema projesi için hem müşteri gereksinimlerini karşılayan hem de
 
 ---
 
-### 1. Veri Modeli (Hangi Yapı Ne İçin?)
 
-Program çalışırken tüm durumu bellek içinde tutacak ana yapılar:
-
-* **`movies` (`dict`):** Film adı anahtar (`str`), değeri ise filmin bilgilerini tutan sözlük olur:
-* `"genres"`: `set` — Tekrar etmeyen türler (`{"Sci-Fi", "Comedy"}`).
-* `"showtimes"`: `list` of `dict` — Her seans için `{"time": "19:30", "price": 10.0, "seats": 50}` ve satılan bilet takibi için `"sold": 0`.
-
-
-* **`snack_menu` (`dict`):** Ürün adı anahtar (`str`), birim fiyatı (`float`) değer olur (`{"Popcorn (Large)": 6.0, "Cola": 3.5}`).
-* **`customers` (`dict`):** Müşteri adı (`str`) anahtar, değeri ise geçmiş siparişlerin `list`esi olur.
-* **Aktif Sipariş (`dict`):** O an işlem yapılan müşterinin geçici sepeti:
-* `"customer"`: `str` veya `None`
-* `"movie"`: `str` veya `None`
-* `"showtime_idx"`: `int` veya `None`
-* `"tickets"`: `int`
-* `"snacks"`: `list` of `tuple` — Değişmeyecek sipariş kalemleri, örneğin `[("Popcorn (Large)", 1, 6.0), ("Cola", 2, 3.5)]`.
-
-
-
----
-
-### 2. 12 Fonksiyonluk Modüler Yapı
-
-Her fonksiyonun tek bir sorumluluğu olacak şekilde ayrılmış liste:
-
-1. **`add_movie(movies, title, genres, showtimes)`:** Yeni film ekler; türleri `set` içine alır, seansları listeye kaydeder.
-2. **`find_by_genre(movies, genre)`:** `filter()` ve `lambda` kullanarak verilen türe sahip filmleri döndürür.
-3. **`find_by_max_price(movies, max_price)`:** `filter()` ile `max_price` altında seansı olan filmleri bulur.
-4. **`start_order(order, customer_name, customers)`:** Yeni sipariş başlatır ve müşteri kaydı yoksa `customers` sözlüğünde oluşturur.
-5. **`select_tickets(movies, order, movie_title, showtime_idx, qty)`:** Film/seans varlığını ve `seats` yeterliliğini kontrol eder; yetersizse uyarı döndürür.
-6. **`add_snack(snack_menu, order, item_name, qty)`:** Menüde ürün varsa `(item_name, qty, price)` şeklinde `tuple` olarak siparişe ekler.
-7. **`calculate_subtotal(order)`:** Bilet tutarı ile snack kalemlerini (`map()` ve `reduce()` kullanarak) toplayıp ara toplamı hesaplar.
-8. **`apply_fees_recursive(amount, rates, index=0)`:** Özyinelemeli (`recursive`) fonksiyondur; `rates = (0.05, 0.02, 0.01)` demetindeki her oranı sırayla `amount * (1 + rate)` şeklinde uygulayıp sonraki adıma aktarır.
-9. **`finalize_booking(movies, order, customers, final_total, subtotal)`:** Seçili film/seans varsa kalan koltuğu azaltır, satılan bilet sayısını artırır, siparişi müşteri geçmişine ekler ve aktif siparişi sıfırlar.
-10. **`format_receipt(order_record, subtotal, total_with_fees)`:** Hizalı kolonlarla fiş metnini üretir.
-11. **`get_customer_history(customers, customer_name)`:** Müşteri varsa geçmiş siparişlerini listeler, yoksa anlaşılır mesaj verir.
-12. **`get_popularity_report(movies)`:** Filmleri toplam satılan bilete göre çoktan aza sıralayıp rapor üretir.
-
-*(İsteğe bağlı olarak konsol giriş-çıkış menüsünü yöneten `main()` fonksiyonunu da en alta koyabilirsin.)*
-
----
-
-### 3. Kritik Noktalarda Kısa Örnekler
-
-**Özyinelemeli Ücret Hesabı (`recursive`):**
-
-```python
-FEE_RATES = (0.05, 0.02, 0.01)
-
-def apply_fees_recursive(amount, rates=FEE_RATES, idx=0):
-    if idx == len(rates):
-        return amount
-    updated = amount * (1 + rates[idx])
-    return apply_fees_recursive(updated, rates, idx + 1)
-
-```
-
-**`map()`, `filter()` ve `reduce()` Kullanımı:**
-
-```python
-from functools import reduce
-
-# Snack kalemleri: [("Cola", 2, 3.5), ...] -> her kalemin tutarı map ile, toplamı reduce ile
-snack_totals = list(map(lambda item: item[1] * item[2], order["snacks"]))
-snack_sum = reduce(lambda acc, val: acc + val, snack_totals, 0.0)
-
-# Belirli türdeki filmleri filter ile süzme
-matching_titles = list(
-    filter(lambda title: target_genre.lower() in {g.lower() for g in movies[title]["genres"]}, movies.keys())
-)
-
-```
-
-**1. Adım: Temel Veri Yapılarını Kurmak** 
+## 1. Adım: Temel Veri Yapılarını Kurmak
 
 Kod yazmaya başlarken önce tüm verilerin program çalışırken hafızada nerede duracağını tanımlamalıyız. Dosya kaydı olmadığı için her şey Python içindeki veri yapılarında tutulacak.
 
@@ -255,7 +182,7 @@ current_order (dict — Sözlük): O an işlem yapılan müşterinin sepetini tu
 ** Bu yapıyı kurduğunda neden film türlerinde set, seanslarda list ve sipariş kalemlerinde tuple seçtiğimizi aklında tut.**
 
 
-***2. Adım: Film Ekleme ve Arama Fonksiyonları**
+## 2. Adım: Film Ekleme ve Arama Fonksiyonları
 
 Veri yapılarını kurduğumuza göre artık ilk fonksiyonlarımızı yazmaya başlayabiliriz. Her fonksiyonun tek bir işi olacak:
 
@@ -311,8 +238,8 @@ find_by_genre içinde büyük/küçük harf farkından dolayı arama kaçmasın 
 Eşleşme yoksa boş liste [] döner; böylece olmayan bir tür arandığında program hata verip çökmez.
 
 ******************
-**3. ADIM** 
-3. Adım: Sipariş Başlatma ve Bilet Seçme Fonksiyonları
+ 
+## 3. Adım: Sipariş Başlatma ve Bilet Seçme Fonksiyonları
 
 Artık film ekleme ve arama hazır olduğuna göre müşteri akışına geçebiliriz. Bu adımda iki küçük, tek sorumluluklu fonksiyon yazacağız:
 
@@ -332,7 +259,7 @@ Her şey uygunsa order["movie"], order["showtime_idx"] ve order["tickets"] değe
 
 Bu iki fonksiyon, sinema otomasyonunda yeni bir sipariş başlatma ve film/seans/bilet seçimi adımlarını doğrulayarak yönetir. İkisi de (başarılı_mı, mesaj) şeklinde iki elemanlı bir tuple (bool, str) döndürür.
 
-1. start_order(order, customer_name, customers)
+# 1. start_order(order, customer_name, customers)
 Müşteri için temiz bir sipariş taslağı oluşturur ve müşteri kaydı yoksa ekler.
 
 clean_name = customer_name.strip(): Adın başındaki ve sonundaki gereksiz boşlukları temizler.
@@ -343,7 +270,7 @@ if clean_name not in customers:: Müşteri daha önce kaydedilmemişse customers
 
 order[...] = ...: Önceki siparişten kalabilecek eski seçimleri sıfırlar; movie ve showtime_idx değerlerini None, tickets değerini 0, snacks değerini [] yapar.
 
-2. select_tickets(movies, order, movie_title, showtime_idx, qty)
+# 2. select_tickets(movies, order, movie_title, showtime_idx, qty)
 
 Aktif bir siparişe film, seans indeksi (idx) ve bilet adedi eklemeden önce tüm koşulları kontrol eder.
 
@@ -372,4 +299,35 @@ select_tickets şu an yalnızca kalan koltuk sayısını kontrol ediyor; sipari�
 
 isinstance(True, int) Python'da True döndürür; kullanıcıdan gelen verilerde bool ihtimali varsa type(x) is int kontrolü daha katı bir güvenlik sağlar.
 
+## 4. Adım: İkram Ekleme ve Ara Toplam Hesaplama Fonksiyonları
+
+Bu adımda müşterinin sepetine snack bar ürünleri ekleyen ve bilet + ikram ara toplamını (subtotal) hesaplayan iki fonksiyon yazacağız:
+
+add_snack(snack_menu, order, item_name, qty): Seçilen ürün snack_menu içinde varsa ve qty en az 1 ise, (item_name, qty, unit_price) şeklinde değişmez bir tuple oluşturup order["snacks"] listesine ekler. Menüde olmayan ürün veya geçersiz adet girilirse program çökmeden uyarı döndürür.
+
+calculate_subtotal(movies, order): Seçili filmin seans bilet fiyatıyla order["tickets"] sayısını çarparak bilet tutarını bulur; ikram kalemlerinin tutarlarını map() ve lambda ile hesaplar, reduce() ile toplar ve ikisini birleştirerek ara toplamı döndürür.
+
+# Neden Bu Yapıyı Kullandık?
+tuple ((item_name, qty, unit_price)): Sepete eklenen bir ikram satırının ürün adı ve birim fiyatını sabit tutmak için tuple kullandık.
+
+map() ve reduce(): Her (urun, adet, fiyat) kaleminden satır tutarını map() ile ürettik, reduce() ile tek bir ikram toplamına indirdik.
+
+# order["snacks"].append(snack_item)
+    return True, f"{item_name} x{qty} siparişe eklendi."
+
+order["snacks"]: Mevcut sipariş sözlüğündeki "snacks" anahtarına karşılık gelen listeye erişir (önceki start_order fonksiyonunda [] olarak başlatılmıştı).
+
+.append(snack_item): Hazırlanan snack_item verisini (örneğin atıştırmalık adı, adedi ve fiyatını tutan bir sözlük veya tuple) bu listenin sonuna ekler.
+
+return True, ...: İşlemin başarılı olduğunu bildiren True değeri ile birlikte kullanıcıya gösterilecek bilgilendirme metnini (str) döndürür.
+
+f"{item_name} x{qty} siparişe eklendi.": f-string (biçimlendirilmiş metin) kullanarak item_name ve qty değişkenlerinin değerlerini cümlenin içine yerleştirir. Örneğin item_name = "Popcorn (Large)" ve qty = 2 ise şu metin oluşur:
+"Popcorn (Large) x2 siparişe eklendi."
+
+Buradaki x Nedir?
+Buradaki x, Python'da özel bir anahtar kelime veya operatör değildir; sadece insan okumasını kolaylaştırmak için yazılmış düz bir metin karakteridir ("adet / çarpı" anlamında).
+
+Sipariş özetlerinde, fişlerde veya sepet ekranlarında "Cola x3" veya "Popcorn x2" yazımı "3 adet Cola" / "2 adet Popcorn" anlamında yaygın bir gösterimdir.
+
+{qty} süslü parantez içinde olduğu için gerçek sayı değerini alır; x ise doğrudan metin olarak yanında durur.
 
