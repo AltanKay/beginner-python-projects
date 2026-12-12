@@ -307,7 +307,7 @@ def get_popularity_report(movies):
 # print(get_customer_history(customers, "Bilinmeyen Kişi"))
 # print(get_popularity_report(movies))
 
-# --- Son Kontrol Bloğu (Teslim öncesi silinebilir / yoruma alınabilir) ---
+# --- Son Kontrol Bloğu ---
 start_order(current_order, "Zeynep Kaya", customers)
 select_tickets(movies, current_order, "Midnight Laughs", 0, 2)
 add_snack(snack_menu, current_order, "Nachos", 1)

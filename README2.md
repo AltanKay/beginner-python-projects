@@ -259,7 +259,7 @@ Her şey uygunsa order["movie"], order["showtime_idx"] ve order["tickets"] değe
 
 Bu iki fonksiyon, sinema otomasyonunda yeni bir sipariş başlatma ve film/seans/bilet seçimi adımlarını doğrulayarak yönetir. İkisi de (başarılı_mı, mesaj) şeklinde iki elemanlı bir tuple (bool, str) döndürür.
 
-# 1. start_order(order, customer_name, customers)
+### 1. start_order(order, customer_name, customers)
 Müşteri için temiz bir sipariş taslağı oluşturur ve müşteri kaydı yoksa ekler.
 
 clean_name = customer_name.strip(): Adın başındaki ve sonundaki gereksiz boşlukları temizler.
@@ -270,7 +270,7 @@ if clean_name not in customers:: Müşteri daha önce kaydedilmemişse customers
 
 order[...] = ...: Önceki siparişten kalabilecek eski seçimleri sıfırlar; movie ve showtime_idx değerlerini None, tickets değerini 0, snacks değerini [] yapar.
 
-# 2. select_tickets(movies, order, movie_title, showtime_idx, qty)
+### 2. select_tickets(movies, order, movie_title, showtime_idx, qty)
 
 Aktif bir siparişe film, seans indeksi (idx) ve bilet adedi eklemeden önce tüm koşulları kontrol eder.
 
@@ -307,12 +307,12 @@ add_snack(snack_menu, order, item_name, qty): Seçilen ürün snack_menu içinde
 
 calculate_subtotal(movies, order): Seçili filmin seans bilet fiyatıyla order["tickets"] sayısını çarparak bilet tutarını bulur; ikram kalemlerinin tutarlarını map() ve lambda ile hesaplar, reduce() ile toplar ve ikisini birleştirerek ara toplamı döndürür.
 
-# Neden Bu Yapıyı Kullandık?
+### Neden Bu Yapıyı Kullandık?
 tuple ((item_name, qty, unit_price)): Sepete eklenen bir ikram satırının ürün adı ve birim fiyatını sabit tutmak için tuple kullandık.
 
 map() ve reduce(): Her (urun, adet, fiyat) kaleminden satır tutarını map() ile ürettik, reduce() ile tek bir ikram toplamına indirdik.
-
-# order["snacks"].append(snack_item)
+### aciklama
+order["snacks"].append(snack_item)
     return True, f"{item_name} x{qty} siparişe eklendi."
 
 order["snacks"]: Mevcut sipariş sözlüğündeki "snacks" anahtarına karşılık gelen listeye erişir (önceki start_order fonksiyonunda [] olarak başlatılmıştı).
